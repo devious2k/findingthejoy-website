@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding the Joy — A Gentle Space for Thoughts & Dreams</title>
+<meta name="description" content="Journal, practise gratitude, track your mood, collect recipes, and find your daily joy. A beautiful personal wellness app with Marcel the AI cat companion.">
+<meta property="og:title" content="Finding the Joy">
+<meta property="og:description" content="A gentle space for thoughts & dreams 🌸">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://findingthejoy.uk">
+<meta name="theme-color" content="#8e4162">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #8e4162;
+  --pink-light: #e8a0b8;
+  --pink-pale: #fce4ec;
+  --rose: #c98ab0;
+  --bg: #fef6f9;
+  --text: #6b4a5e;
+  --subtle: #b8849e;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ─── Particles ─── */
+.particles {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.petal {
+  position: absolute; top: -20px; opacity: 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-20px) translateX(0) rotate(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(105vh) translateX(var(--drift)) rotate(720deg); opacity: 0; }
+}
+
+/* ─── Navigation ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(254, 246, 249, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(220, 180, 200, 0.15);
+  transition: all .3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(142, 65, 98, 0.06); }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 300; color: var(--pink);
+  text-decoration: none; letter-spacing: 1px;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 14px; color: var(--subtle); text-decoration: none;
+  font-weight: 400; transition: color .2s; letter-spacing: 0.5px;
+}
+.nav-links a:hover { color: var(--pink); }
+.nav-cta {
+  padding: 10px 24px !important; border-radius: 12px;
+  background: linear-gradient(135deg, var(--pink-light), var(--rose)) !important;
+  color: #fff !important; font-weight: 500 !important;
+  transition: transform .2s, box-shadow .2s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(142, 65, 98, 0.2); }
+
+/* ─── Hero ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 120px 24px 80px; position: relative; z-index: 1;
+}
+.hero-inner { max-width: 700px; }
+.hero-badge {
+  display: inline-block; padding: 6px 16px; border-radius: 20px;
+  background: rgba(232, 160, 184, 0.12); color: var(--rose);
+  font-size: 12px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 28px;
+  animation: fadeUp .8s ease-out;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px); font-weight: 300;
+  color: var(--pink); line-height: 1.15; margin-bottom: 20px;
+  animation: fadeUp .8s .1s ease-out both;
+}
+.hero p {
+  font-size: 18px; line-height: 1.7; color: var(--subtle);
+  max-width: 520px; margin: 0 auto 36px;
+  animation: fadeUp .8s .2s ease-out both;
+}
+.hero-buttons {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp .8s .3s ease-out both;
+}
+.btn-primary {
+  padding: 16px 36px; border-radius: 14px; border: none;
+  background: linear-gradient(135deg, #e8a0b8, #c98ab0);
+  color: #fff; font-size: 16px; font-weight: 500; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .2s, box-shadow .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(142, 65, 98, 0.2); }
+.btn-secondary {
+  padding: 16px 36px; border-radius: 14px;
+  border: 1px solid rgba(220, 180, 200, 0.4);
+  background: rgba(255, 255, 255, 0.6); color: var(--pink);
+  font-size: 16px; font-weight: 500; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all .2s; font-family: 'Outfit', sans-serif;
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.9); border-color: var(--pink-light); }
+
+/* ─── Marcel ─── */
+.marcel-container {
+  margin: 40px auto 0; animation: fadeUp .8s .4s ease-out both;
+}
+
+/* ─── Sections ─── */
+section {
+  padding: 100px 24px; position: relative; z-index: 1;
+}
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--rose); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 48px); font-weight: 300;
+  color: var(--pink); margin-bottom: 16px; line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--subtle); max-width: 560px; line-height: 1.7;
+  margin-bottom: 48px;
+}
+
+/* ─── Features Grid ─── */
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px);
+  border-radius: 20px; padding: 32px 28px;
+  border: 1px solid rgba(220, 180, 200, 0.15);
+  transition: transform .3s, box-shadow .3s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(142, 65, 98, 0.08);
+}
+.feature-icon {
+  font-size: 36px; margin-bottom: 14px; display: block;
+}
+.feature-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500; color: var(--pink); margin-bottom: 8px;
+}
+.feature-card p {
+  font-size: 14px; color: var(--subtle); line-height: 1.7;
+}
+
+/* ─── Marcel Section ─── */
+.marcel-section {
+  background: linear-gradient(135deg, rgba(252, 228, 236, 0.4), rgba(243, 229, 245, 0.3));
+  border-radius: 28px; padding: 60px 40px; text-align: center;
+  margin: 0 auto; max-width: 800px;
+}
+
+/* ─── Pricing ─── */
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+.price-card {
+  background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(12px);
+  border-radius: 22px; padding: 36px 28px; text-align: center;
+  border: 1px solid rgba(220, 180, 200, 0.15);
+  position: relative; transition: transform .3s;
+}
+.price-card:hover { transform: translateY(-4px); }
+.price-card.popular {
+  border: 2px solid var(--pink-light);
+  box-shadow: 0 8px 32px rgba(142, 65, 98, 0.1);
+}
+.popular-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--pink-light), var(--rose));
+  color: #fff; font-size: 10px; font-weight: 600; padding: 4px 16px;
+  border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+}
+.price-icon { font-size: 36px; margin-bottom: 10px; }
+.price-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 500; color: var(--pink); margin-bottom: 4px;
+}
+.price-amount {
+  font-size: 36px; font-weight: 600; color: var(--pink); margin-bottom: 4px;
+}
+.price-period { font-size: 13px; color: var(--subtle); margin-bottom: 20px; }
+.price-features { list-style: none; text-align: left; margin-bottom: 24px; }
+.price-features li {
+  font-size: 13px; color: var(--text); padding: 5px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.price-features li::before { content: "✓"; color: #7a9e6a; font-weight: 700; }
+
+/* ─── Seasons ─── */
+.seasons-row {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  margin-top: 40px;
+}
+.season-card {
+  width: 200px; padding: 28px 20px; border-radius: 18px;
+  text-align: center; transition: transform .3s;
+}
+.season-card:hover { transform: translateY(-4px); }
+.season-card span { font-size: 40px; display: block; margin-bottom: 8px; }
+.season-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--pink); margin-bottom: 4px;
+}
+.season-card p { font-size: 12px; color: var(--subtle); }
+
+/* ─── CTA ─── */
+.cta-section {
+  text-align: center; padding: 100px 24px 120px;
+}
+
+/* ─── Footer ─── */
+footer {
+  text-align: center; padding: 40px 24px;
+  border-top: 1px solid rgba(220, 180, 200, 0.15);
+  font-size: 13px; color: var(--subtle);
+}
+footer a { color: var(--rose); text-decoration: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  section { padding: 60px 20px; }
+  .marcel-section { padding: 40px 24px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 360px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="/" class="nav-logo">Finding the Joy</a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#marcel">Marcel</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://app.findingthejoy.uk" class="nav-cta">Open App 🌸</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✨ Now available on Android</div>
+    <h1>A gentle space for thoughts & dreams</h1>
+    <p>Journal, practise gratitude, track your mood, collect recipes, and find your daily joy — all in one beautiful, calming app.</p>
+    <div class="hero-buttons">
+      <a href="https://app.findingthejoy.uk" class="btn-primary">Start Finding Joy 🌸</a>
+      <a href="#features" class="btn-secondary">See Features ↓</a>
+    </div>
+
+    <!-- Marcel -->
+    <div class="marcel-container">
+      <svg viewBox="0 0 200 200" width="140" height="140">
+        <circle cx="100" cy="105" r="55" fill="#fef0ea"/>
+        <path d="M55,80L40,30L75,65Z" fill="#fce8e0"/>
+        <path d="M145,80L160,30L125,65Z" fill="#fce8e0"/>
+        <path d="M60,78L48,38L73,65Z" fill="#f8c8c0" opacity=".5"/>
+        <path d="M140,78L152,38L127,65Z" fill="#f8c8c0" opacity=".5"/>
+        <ellipse cx="85" cy="98" rx="10" ry="14" fill="#4a3040"/>
+        <ellipse cx="115" cy="98" rx="10" ry="14" fill="#4a3040"/>
+        <circle cx="82" cy="93" r="5" fill="white" opacity=".9"/>
+        <circle cx="112" cy="93" r="5" fill="white" opacity=".9"/>
+        <ellipse cx="100" cy="118" rx="6" ry="4" fill="#e8a0a0"/>
+        <path d="M86,128Q94,140 100,130Q106,140 114,128" fill="none" stroke="#d4908a" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="68" cy="115" rx="12" ry="7" fill="#f8a0a0" opacity=".2"/>
+        <ellipse cx="132" cy="115" rx="12" ry="7" fill="#f8a0a0" opacity=".2"/>
+        <line x1="72" y1="110" x2="40" y2="104" stroke="#d4a8b8" stroke-width="1.2"/>
+        <line x1="72" y1="118" x2="42" y2="120" stroke="#d4a8b8" stroke-width="1.2"/>
+        <line x1="128" y1="110" x2="160" y2="104" stroke="#d4a8b8" stroke-width="1.2"/>
+        <line x1="128" y1="118" x2="158" y2="120" stroke="#d4a8b8" stroke-width="1.2"/>
+        <text x="100" y="175" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" fill="#b8849e">say hi to Marcel 🐱</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label">Everything You Need</div>
+    <div class="section-title">One app, endless joy</div>
+    <div class="section-subtitle">Everything to nurture your wellbeing and creativity, wrapped in a calming cherry blossom aesthetic.</div>
+
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">📔</span><h3>Journal</h3><p>A private, beautiful space for your thoughts. Mood-tagged entries, search, and reflection.</p></div>
+      <div class="feature-card"><span class="feature-icon">🙏</span><h3>Daily Gratitude</h3><p>Log 3 things you're grateful for. Track streaks, review history, and share on social media.</p></div>
+      <div class="feature-card"><span class="feature-icon">📊</span><h3>Mood Tracker</h3><p>6-point mood scale with a 30-day chart. See patterns, track streaks, and understand yourself better.</p></div>
+      <div class="feature-card"><span class="feature-icon">🍳</span><h3>Recipes</h3><p>Collect, import from any URL, and let Marcel the AI cat suggest new dishes. Auto shopping list included.</p></div>
+      <div class="feature-card"><span class="feature-icon">✅</span><h3>Habit Tracker</h3><p>Build positive habits with custom icons, 7-day grids, streaks, and satisfying progress rings.</p></div>
+      <div class="feature-card"><span class="feature-icon">🗓️</span><h3>Meal Planner</h3><p>Plan your week with breakfast, lunch, dinner and snacks. Auto-generates a grouped shopping list.</p></div>
+      <div class="feature-card"><span class="feature-icon">💫</span><h3>Affirmation Cards</h3><p>40 daily affirmations in a beautiful swipeable deck. Save favourites and share to Instagram.</p></div>
+      <div class="feature-card"><span class="feature-icon">🎯</span><h3>30-Day Challenges</h3><p>Kindness, Gratitude, Creativity, and Self-Care — four complete programmes to transform your habits.</p></div>
+      <div class="feature-card"><span class="feature-icon">🌙</span><h3>Dream Journal</h3><p>Log your dreams with tags like Vivid, Recurring, and Lucid. Search and discover patterns.</p></div>
+      <div class="feature-card"><span class="feature-icon">✨</span><h3>Vision Board</h3><p>Drag-and-drop images and text to visualise your dreams, goals, and inspirations.</p></div>
+      <div class="feature-card"><span class="feature-icon">📚</span><h3>Reading List</h3><p>Track books with Google Books search. Rate, review, and track your reading journey.</p></div>
+      <div class="feature-card"><span class="feature-icon">🎵</span><h3>Music & Sounds</h3><p>Mood-based playlists and ambient sounds — rainfall, ocean waves, forest birds, and more.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Marcel -->
+<section id="marcel">
+  <div class="section-inner">
+    <div class="marcel-section">
+      <div class="section-label">Meet Your Companion</div>
+      <div class="section-title" style="max-width:100%">Marcel the Cat 🐱</div>
+      <p style="font-size:16px; color:var(--text); line-height:1.8; max-width:500px; margin:16px auto 24px;">
+        Marcel is your AI-powered creative companion. He's warm, playful, and a little cheeky.
+        Ask him for journal prompts, recipe ideas, gratitude inspiration — or just have a chat.
+        He even wears a chef hat when sharing recipes!
+      </p>
+      <p style="font-size:14px; color:var(--subtle); font-style:italic;">
+        "That sounds paw-some! Here's a cosy pasta recipe for tonight..." — Marcel
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Seasons -->
+<section>
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label">Always Fresh</div>
+    <div class="section-title" style="max-width:100%">Changes with the seasons</div>
+    <p style="font-size:16px; color:var(--subtle); max-width:500px; margin:0 auto 20px; line-height:1.7;">
+      The app transforms throughout the year — cherry blossoms in spring, butterflies in summer,
+      falling leaves in autumn, and gentle snowfall in winter.
+    </p>
+    <div class="seasons-row">
+      <div class="season-card" style="background:rgba(252,228,236,0.4)"><span>🌸</span><h4>Spring</h4><p>Cherry blossoms</p></div>
+      <div class="season-card" style="background:rgba(255,248,225,0.5)"><span>☀️</span><h4>Summer</h4><p>Floating butterflies</p></div>
+      <div class="season-card" style="background:rgba(254,240,230,0.5)"><span>🍂</span><h4>Autumn</h4><p>Falling leaves</p></div>
+      <div class="season-card" style="background:rgba(224,232,248,0.5)"><span>❄️</span><h4>Winter</h4><p>Gentle snowfall</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label">Simple Pricing</div>
+    <div class="section-title" style="max-width:100%">Start free, upgrade when you're ready</div>
+    <div class="section-subtitle" style="margin:16px auto 48px; max-width:100%; text-align:center;">No ads. No data selling. Just joy.</div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-icon">🌱</div>
+        <div class="price-name">Free</div>
+        <div class="price-amount">£0</div>
+        <div class="price-period">forever</div>
+        <ul class="price-features">
+          <li>10 journal entries</li>
+          <li>Daily gratitude</li>
+          <li>Basic mood tracking</li>
+          <li>1 pin board</li>
+          <li>Affirmation cards</li>
+          <li>Dark mode</li>
+        </ul>
+        <a href="https://app.findingthejoy.uk" class="btn-secondary" style="width:100%; justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-icon">🌸</div>
+        <div class="price-name">Plus</div>
+        <div class="price-amount">£2.99</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li>Unlimited journal</li>
+          <li>Habit tracker (3 habits)</li>
+          <li>Recipes & reading list</li>
+          <li>Daily challenges</li>
+          <li>Music & ambient sounds</li>
+          <li>Weekly mood charts</li>
+        </ul>
+        <a href="https://app.findingthejoy.uk" class="btn-primary" style="width:100%; justify-content:center;">Start Free Trial</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">✨</div>
+        <div class="price-name">Premium</div>
+        <div class="price-amount">£5.99</div>
+        <div class="price-period">per month</div>
+        <ul class="price-features">
+          <li>Everything unlimited</li>
+          <li>Marcel AI companion</li>
+          <li>Dream journal & vision board</li>
+          <li>Meal planner + shopping list</li>
+          <li>Family albums</li>
+          <li>Collaboration board</li>
+        </ul>
+        <a href="https://app.findingthejoy.uk" class="btn-primary" style="width:100%; justify-content:center; background:linear-gradient(135deg, #c98ab0, #8e4162);">Go Premium ✨</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section>
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label">Stay Motivated</div>
+    <div class="section-title" style="max-width:100%">24 badges to earn</div>
+    <p style="font-size:16px; color:var(--subtle); max-width:500px; margin:0 auto 32px; line-height:1.7;">
+      Unlock achievements as you journal, practise gratitude, build habits, and explore every feature.
+      Share your progress on Instagram with beautiful branded cards.
+    </p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; font-size:32px;">
+      <span title="First Words">📔</span>
+      <span title="Grateful Heart">🙏</span>
+      <span title="Self-Aware">📊</span>
+      <span title="First Course">🍳</span>
+      <span title="Bookworm">📚</span>
+      <span title="First Pin">📌</span>
+      <span title="Dreamcatcher">🌙</span>
+      <span title="Visionary">✨</span>
+      <span title="Habit Starter">✅</span>
+      <span title="Renaissance Soul">🌈</span>
+      <span title="Marcel's Kitchen">🐱</span>
+      <span title="Home Chef">👨‍🍳</span>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section">
+  <div class="section-label">Ready?</div>
+  <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,52px); font-weight:300; color:var(--pink); margin-bottom:16px;">Start finding your joy today</h2>
+  <p style="font-size:16px; color:var(--subtle); margin-bottom:32px; max-width:450px; margin-left:auto; margin-right:auto; line-height:1.7;">
+    Free to start. No credit card required. Just you and a gentle space to grow.
+  </p>
+  <a href="https://app.findingthejoy.uk" class="btn-primary" style="font-size:18px; padding:18px 44px;">Open Finding the Joy 🌸</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p style="margin-bottom:8px;">
+    <a href="https://app.findingthejoy.uk">App</a> · 
+    <a href="/privacy.html">Privacy</a> · 
+    <a href="mailto:hello@findingthejoy.uk">Contact</a>
+  </p>
+  <p>Made with love & cherry blossoms by <a href="https://gameon-solutions.co.uk">Game On Solutions</a></p>
+  <p style="margin-top:4px;">© 2026 Finding the Joy. All rights reserved.</p>
+</footer>
+
+<script>
+// Falling petals
+const container = document.getElementById('particles');
+for (let i = 0; i < 16; i++) {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  el.style.left = Math.random() * 100 + '%';
+  el.style.setProperty('--drift', (-30 + Math.random() * 60) + 'px');
+  el.style.animationDuration = (8 + Math.random() * 10) + 's';
+  el.style.animationDelay = (Math.random() * 12) + 's';
+  const size = 8 + Math.random() * 14;
+  el.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}" style="transform:rotate(${Math.random()*360}deg)"><ellipse cx="10" cy="8" rx="5" ry="8" fill="#f9c4d2" opacity=".8"/><ellipse cx="8" cy="10" rx="5" ry="7" fill="#fbd0dc" opacity=".6" transform="rotate(-30 10 10)"/><ellipse cx="12" cy="10" rx="5" ry="7" fill="#f7b8c8" opacity=".5" transform="rotate(30 10 10)"/></svg>`;
+  container.appendChild(el);
+}
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
